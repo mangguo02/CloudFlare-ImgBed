@@ -1,4 +1,4 @@
-<img src="frontend-dist/static/media/logo.png" width="120" alt="ImgBed 图标">
+
 
 # ImgBed - 云图床
 
