@@ -1,5 +1,3 @@
-<img width="1354" height="899" alt="PixPin_2026-12-19_19-53-16" src="https://github.com/user-attachments/assets/e2efda21-1fda-40d7-ae69-d18e3a678d52" /><div align="center">
-
 <img src="frontend-dist/static/media/logo.png" width="120" alt="ImgBed 图标">
 
 # ImgBed - 云图床
