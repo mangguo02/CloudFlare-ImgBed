@@ -51,7 +51,7 @@ async function checkAdmin({ env, request, adminConfigured }) {
  * @returns {Promise<{authorized: boolean, authType: string|null}|null>}
  *          认证通过/失败返回结果，无法判定返回 null
  */
-async function checkUser({ env, request, url, authCodeConfigured, userAuthCode }) {
+async function checkUser({ env, request, url, authCodeConfigured, userAuthCode, loginConfigured }) {
     // admin session（管理员身份也可访问用户资源）
     const adminSession = await validateSession(env, request, 'admin');
     if (adminSession.valid) {
@@ -64,9 +64,14 @@ async function checkUser({ env, request, url, authCodeConfigured, userAuthCode }
         return AUTHORIZED('user');
     }
 
-    // authCode
+    // v14：已设置登录账号+密码时，未登录一律拒绝（authCode 不再单独放行）
+    if (loginConfigured) {
+        return UNAUTHORIZED;
+    }
+
+    // authCode（旧版兼容：未设置账号密码时）
     if (!authCodeConfigured) {
-        return AUTHORIZED('user'); // 未配置用户认证，视为用户身份放行
+        return AUTHORIZED('user'); // 未配置任何认证，视为用户身份放行
     }
 
     if (url) {
@@ -104,6 +109,7 @@ export async function authenticate({
     const userAuthCode = securityConfig.auth.user.authCode;
 
     const adminConfigured = !!(adminUsername && adminUsername.trim()) || !!(adminPassword && adminPassword.trim());
+    const loginConfigured = !!(adminUsername && adminUsername.trim()) && !!(adminPassword && adminPassword.trim());
     const authCodeConfigured = !!(userAuthCode && userAuthCode.trim());
 
     // --- API Token 验证（公共层，所有 scope 通用） ---
@@ -115,7 +121,7 @@ export async function authenticate({
 
     // --- 会话/凭据验证 ---
     const adminCtx = { env, request, adminConfigured };
-    const userCtx = { env, request, url, authCodeConfigured, userAuthCode };
+    const userCtx = { env, request, url, authCodeConfigured, userAuthCode, loginConfigured };
 
     if (authScope === AUTH_SCOPE.ADMIN) {
         return (await checkAdmin(adminCtx)) || UNAUTHORIZED;

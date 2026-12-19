@@ -24,8 +24,12 @@ export async function onRequestGet(context) {
     const adminPassword = securityConfig.auth.admin.adminPassword;
     const userAuthCode = securityConfig.auth.user.authCode;
 
-    const adminRequired = !!(adminUsername && adminUsername.trim()) || !!(adminPassword && adminPassword.trim());
-    const userRequired = !!(userAuthCode && userAuthCode.trim());
+    // v14：全站只用一套登录账号+密码（BASIC_USER/BASIC_PASS，面板保存值优先）。
+    // 账号与密码都设置了才启用登录面板；未设置时放行（不锁死），设置页会提示。
+    const loginConfigured = !!(adminUsername && adminUsername.trim()) && !!(adminPassword && adminPassword.trim());
+    const adminRequired = loginConfigured || !!(adminPassword && adminPassword.trim());
+    // 首页与功能页与管理端共用同一套账号密码；AUTH_CODE 仅作旧版兼容（未设置账号密码时）
+    const userRequired = loginConfigured || !!(userAuthCode && userAuthCode.trim());
 
     // 检查会话
     const sessionResult = await validateAnySession(env, request);
