@@ -145,13 +145,18 @@ export async function getSecurityConfig(db, env) {
 
     // 认证管理
     const kvAuth = settingsKV.auth || {}
+    // v14：KV/D1 里保存的空字符串视为未设置，回退到环境变量，避免空值覆盖变量导致认证关不掉/开不了
+    const pickAuthValue = (kvValue, envValue) => {
+        if (typeof kvValue === 'string' && kvValue.trim() !== '') return kvValue;
+        return envValue ?? '';
+    }
     const auth = {
         user: {
-            authCode: kvAuth.user?.authCode ?? env.AUTH_CODE ?? '',
+            authCode: pickAuthValue(kvAuth.user?.authCode, env.AUTH_CODE),
         },
         admin: {
-            adminUsername: kvAuth.admin?.adminUsername ?? env.BASIC_USER ?? '',
-            adminPassword: kvAuth.admin?.adminPassword ?? env.BASIC_PASS ?? '',
+            adminUsername: pickAuthValue(kvAuth.admin?.adminUsername, env.BASIC_USER),
+            adminPassword: pickAuthValue(kvAuth.admin?.adminPassword, env.BASIC_PASS),
         }
     }
     settings.auth = auth
