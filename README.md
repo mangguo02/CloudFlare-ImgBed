@@ -1,4 +1,4 @@
-<div align="center">
+<img width="1354" height="899" alt="PixPin_2026-12-19_19-53-16" src="https://github.com/user-attachments/assets/e2efda21-1fda-40d7-ae69-d18e3a678d52" /><div align="center">
 
 <img src="frontend-dist/static/media/logo.png" width="120" alt="ImgBed 图标">
 
@@ -6,9 +6,14 @@
 
 个人图床 / 文件托管，部署在 Cloudflare Pages 上。上传图片后马上生成可直接使用的链接，方便发论坛、写博客、贴到自己的网站。
 
-**在线地址：** [tuchuang.151819.xyz](https://tuchuang.151819.xyz) · [tuchuang-260328-cloudflare-imgbed.pages.dev](https://tuchuang-260328-cloudflare-imgbed.pages.dev)
+![PixPin_2026-12-19_19-50-03.png](https://tuchuang.151819.xyz/file/1797680970545_PixPin_2026-12-19_19-50-03.png)
 
-</div>
+![PixPin_2026-12-19_19-53-16.png](https://tuchuang.151819.xyz/file/1797681176403_PixPin_2026-12-19_19-53-16.png)
+
+![PixPin_2026-12-19_19-54-10.png](https://tuchuang.151819.xyz/file/1797681224764_PixPin_2026-12-19_19-54-10.png)
+
+<img width="1360" height="829" alt="PixPin_2026-12-19_19-51-59" src="https://github.com/user-attachments/assets/07e80821-2e27-42c7-9da9-e0f165501170" />
+
 
 ---
 
