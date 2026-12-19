@@ -81,13 +81,19 @@ describe('authentication and permission boundaries', () => {
         }
     });
 
-    it('preserves open access only for the corresponding unconfigured scope', async () => {
+    it('preserves open access only when no login credentials or authCode are configured', async () => {
+        // v14: one login account + password protects the whole site, so
+        // anonymous requests are denied in both scopes even without authCode.
         config.auth.user.authCode = '';
-        assert.equal((await authenticate(request(), core.AUTH_SCOPE.USER)).authorized, true);
+        assert.equal((await authenticate(request(), core.AUTH_SCOPE.USER)).authorized, false);
         assert.equal((await authenticate(request(), core.AUTH_SCOPE.ADMIN)).authorized, false);
-        config.auth.user.authCode = 'user-code';
+        // Nothing configured at all: open access (first-run setup).
         config.auth.admin = { adminUsername: '', adminPassword: '' };
-        assert.equal((await authenticate(request(), core.AUTH_SCOPE.ADMIN)).authorized, true);
+        for (const scope of Object.values(core.AUTH_SCOPE)) {
+            assert.equal((await authenticate(request(), scope)).authorized, true);
+        }
+        // Legacy authCode alone still gates user scope for anonymous requests.
+        config.auth.user.authCode = 'user-code';
         assert.equal((await authenticate(request(), core.AUTH_SCOPE.USER)).authorized, false);
     });
 
@@ -132,13 +138,27 @@ describe('authentication and permission boundaries', () => {
         ['header', '/', { authCode: 'user-code' }],
         ['encoded cookie', '/', { Cookie: 'other=1; authCode=user%2Dcode' }],
     ]) {
-        it(`retains user authCode authentication through ${name}`, async () => {
+        it(`retains legacy user authCode authentication through ${name} when no login credentials are configured`, async () => {
+            config.auth.admin = { adminUsername: '', adminPassword: '' };
             const req = request(path, headers);
             assert.equal(await userAuth.userAuthCheck({}, new URL(req.url), req), true);
         });
     }
 
+    it('rejects even a correct authCode once login credentials are configured', async () => {
+        for (const req of [
+            request('/?authCode=user-code'),
+            request('/', { Referer: 'https://test/?authCode=user-code' }),
+            request('/', { authCode: 'user-code' }),
+            request('/', { Cookie: 'other=1; authCode=user%2Dcode' }),
+        ]) {
+            assert.equal(await userAuth.userAuthCheck({}, new URL(req.url), req), false);
+            assert.equal((await authenticate(req, core.AUTH_SCOPE.USER)).authorized, false);
+        }
+    });
+
     it('respects URL > Referer > header > cookie authCode precedence', async () => {
+        config.auth.admin = { adminUsername: '', adminPassword: '' };
         for (const req of [
             request('/?authCode=wrong', { Referer: 'https://test/?authCode=user-code', authCode: 'user-code', Cookie: 'authCode=user-code' }),
             request('/', { Referer: 'https://test/?authCode=wrong', authCode: 'user-code', Cookie: 'authCode=user-code' }),
