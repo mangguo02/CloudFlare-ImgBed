@@ -1,195 +1,73 @@
 <div align="center">
-    <a href="https://github.com/MarSeventh/CloudFlare-ImgBed">
-        <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="readme/animated-banner-dark.apng" />
-            <source media="(prefers-color-scheme: light)" srcset="readme/animated-banner-light.apng" />
-            <img width="80%" alt="Animated CloudFlare ImgBed Logo" src="readme/animated-banner-light.apng" />
-        </picture>
-    </a>
-    <p><em>🗂️ Beyond image hosting: an all-in-one, open-source file management hub.</em></p>
-    <p>
-        <a href="https://github.com/MarSeventh/CloudFlare-ImgBed/blob/main/README_zh.md">简体中文</a> &nbsp;·&nbsp; <a href="https://github.com/MarSeventh/CloudFlare-ImgBed/blob/main/README.md">English</a> &nbsp;·&nbsp; <a href="https://cfbed.sanyue.de/en">Official Website</a> &nbsp;·&nbsp; <a href="https://t.me/sanyue_club">Telegram Channel</a> &nbsp;·&nbsp; <a href="https://github.com/MarSeventh/CloudFlare-ImgBed/discussions/categories/announcements">Announcements</a>
-    </p>
-    <p align="center">
-        <a href="https://github.com/MarSeventh/CloudFlare-ImgBed/blob/main/LICENSE"><img src="https://img.shields.io/github/license/MarSeventh/CloudFlare-ImgBed" alt="License" /></a>
-        <a href="https://github.com/MarSeventh/CloudFlare-ImgBed/releases"><img src="https://img.shields.io/github/release/MarSeventh/CloudFlare-ImgBed" alt="latest version" /></a>
-        <a href="https://hub.docker.com/r/marseventh/cloudflare-imgbed"><img src="https://img.shields.io/docker/pulls/marseventh/cloudflare-imgbed" alt="Docker Pulls" /></a>
-        <a href="https://github.com/MarSeventh/CloudFlare-ImgBed/stargazers"><img src="https://img.shields.io/github/stars/MarSeventh/CloudFlare-ImgBed" alt="Stars" /></a>
-        <a href="https://github.com/MarSeventh/CloudFlare-ImgBed/network/members"><img src="https://img.shields.io/github/forks/MarSeventh/CloudFlare-ImgBed" alt="Forks" /></a>
-        <a href="https://t.me/sanyue_club"><img src="https://img.shields.io/badge/-Sanyue-26A5E4?logo=telegram&logoColor=white" alt="Telegram Sanyue" /></a>
-    </p>
-    <p align="center">
-        <a href="https://trendshift.io/repositories/14324" target="_blank"><img src="https://trendshift.io/api/badge/repositories/14324" alt="GitHub Trending" width="250" /></a>
-        <a href="https://atomgit.com/MarSeventh/CloudFlare-ImgBed" target="_blank"><img src="https://atomgit.com/MarSeventh/CloudFlare-Imgbed/star/new_badge.svg" alt="G-star" width="250" /></a>
-        <a href="https://hellogithub.com/repository/MarSeventh/CloudFlare-ImgBed" target="_blank"><img src="https://api.hellogithub.com/v1/widgets/recommend.svg?rid=71d65ace215945b0909d4c75c31b9fcb&claim_uid=6DsuqF4hInJWerv&theme=neutral" alt="Featured｜HelloGitHub" width="250" /></a>
-    </p>
+
+<img src="frontend-dist/static/media/logo.png" width="120" alt="ImgBed 图标">
+
+# ImgBed - 云图床
+
+个人图床 / 文件托管，部署在 Cloudflare Pages 上。上传图片后马上生成可直接使用的链接，方便发论坛、写博客、贴到自己的网站。
+
+**在线地址：** [tuchuang.151819.xyz](https://tuchuang.151819.xyz) · [tuchuang-260328-cloudflare-imgbed.pages.dev](https://tuchuang-260328-cloudflare-imgbed.pages.dev)
+
 </div>
 
 ---
 
-# 1. 💡 Introduction
+## 功能
 
-CloudFlare ImgBed is a self-hosted image and file hosting solution for Docker and serverless environments, bringing **Telegram**, **Discord**, **Cloudflare R2**, **S3-compatible storage**, **Hugging Face**, **WebDAV**, and more into one management interface. It provides file management, authentication, directory organization, content moderation, a RESTful API, and WebDAV, with a growing range of personalized AI capabilities such as image tag recognition. It is suited to personal image hosting, website asset management, and lightweight file distribution. **[View all features →](https://cfbed.sanyue.de/en/guide/features.html)**
+- **上传**：拖拽、点击、粘贴三种方式上传；顶栏可切换自动模式、上传目录、目录树、粘贴上传和上传设置。
+- **四行链接全部展开**：上传成功后，URL、MarkDown、HTML、BBCode 四种链接马上全部显示，一条一行、完整换行，不用滑动就能看全，每行都能单独复制。
+- **历史记录**：默认列表模式显示，左上角有「返回首页」按钮；点行展开四行链接；删除记录时连服务器上的原文件一起删（删前有确认）。
+- **我的相册**：按分组存图，可新建、改名、删除分组，上传时选择存入哪个分组，图片可以换分组，也可按分组批量下载。
+- **生成长图**：两种拼法互不混用——主面板针对自由上传的多张图片拼长图；相册里针对每个分组内的照片，可自由勾选、添加、移除后再拼。均为纵向拼接，可预览并下载 PNG。
+- **原尺寸保存与下载**：上传保存尺寸默认「原尺寸 · 无压缩」，保留照片原画质；下载也可选择原尺寸或缩放尺寸。
+- **配色**：四套配色方案可切换（松石专业、雾蓝暗色、暖纸极简、紫夜暗色），另有自定义主题色设置，可分别调整主题色、左栏颜色和页面底色。
+- **直接进入**：打开网站直接进入应用，不再显示启动加载页。
 
-https://github.com/user-attachments/assets/5de3b74c-7d55-44f0-834e-0728e4c3e873
+## 链接格式怎么选
 
-**Architecture at a glance**
+上传后生成的四行链接，用在不同地方选不同的行：
 
-![CloudFlare ImgBed architecture: client interfaces, portable service runtimes, database compatibility, unified storage channels, and extensible AI capabilities](readme/architecture.apng)
+| 格式 | 用在哪里 |
+| --- | --- |
+| URL | 纯图片地址，单独打开看图，或贴到会自动识别图片的地方 |
+| MarkDown | GitHub、博客，以及 NodeSeek 等支持 Markdown 的论坛 |
+| HTML | 自己的网站、能贴 HTML 的网页 |
+| BBCode | Discuz 等老论坛 |
 
-Built on an isomorphic core, the engine runs seamlessly across Pages, Workers, and Docker with adaptive persistence over KV, D1, or SQLite. Metadata and file payloads are strictly decoupled via dedicated adapters, while intelligent channel routing guarantees high availability through load balancing and auto-failover—all augmented by an AI-native workflow framework that brings configurable models, prompts, and structured outputs directly into your file pipeline.
+> 注意：NodeSeek 不支持 BBCode，要用 MarkDown 那一行；Discuz 类老论坛才用 BBCode。
 
-## 🤝 Partners
+## 存储与接口
 
-<table width="100%">
-  <tr>
-    <td align="center" width="16%"><strong><a href="https://www.cloudflare.com/">Cloudflare</a></strong></td>
-    <td align="center" width="22%"><a href="https://www.cloudflare.com/"><img src="readme/partners/cloudflare-logo.png" alt="Cloudflare logo" height="25"></a></td>
-    <td><sub>Selected for Project Alexandria, receiving advanced CDN acceleration and security protection.</sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="16%"><strong><a href="https://edgeone.ai/?from=github">EdgeOne</a></strong></td>
-    <td align="center" width="22%"><a href="https://edgeone.ai/?from=github"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/partners/edgeone-logo-dark.png"><img src="readme/partners/edgeone-logo.png" alt="EdgeOne logo" height="25"></picture></a></td>
-    <td><sub>Selected for the developer partnership program, receiving advanced CDN acceleration and security protection</sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="16%"><strong><a href="https://www.hncloud.com/activity/activity_2026summer.html?k=MarSeventh">Hncloud</a></strong></td>
-    <td align="center" width="22%"><a href="https://www.hncloud.com/activity/activity_2026summer.html?k=MarSeventh"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/partners/hncloud-logo-dark.png"><img src="readme/partners/hncloud-logo.png" alt="HuaNa Cloud logo" height="25"></picture></a></td>
-    <td><sub>Provides stable and high-quality cloud computing resources. Sign up via our link for exclusive discounts!</sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="16%"><strong><a href="https://www.svyun.com/recommend/AELZ0UeMz8K11Zg7pEXC">Svyun</a></strong></td>
-    <td align="center" width="22%"><a href="https://www.svyun.com/recommend/AELZ0UeMz8K11Zg7pEXC"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/partners/svyun-logo-dark.png"><img src="readme/partners/svyun-logo.png" alt="SuWei Cloud logo" height="25"></picture></a></td>
-    <td><sub>Provides stable and high-quality cloud computing resources. Sign up via our link for exclusive discounts!</sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="16%"><strong><a href="https://linux.do/t/topic/2578561">Linux DO</a></strong></td>
-    <td align="center" width="22%"><a href="https://linux.do/t/topic/2578561"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/partners/linuxdo-logo.png"><img src="readme/partners/linuxdo-logo-light.png" alt="Linux DO logo" height="25"></picture></a></td>
-    <td><sub>Provides community support</sub></td>
-  </tr>
-</table>
+后端支持多种存储渠道，可在后台配置：
 
+- Telegram
+- Discord
+- Cloudflare R2
+- S3 兼容存储
+- Hugging Face
+- WebDAV
 
-# 2. 🖥️ Demo
+同时提供 RESTful API 和 WebDAV 接口，方便其他工具接入上传和管理文件。
 
-**Demo Address**: [CloudFlare ImgBed](https://cfbed.1314883.xyz/) · **Access Password**: `cfbed`
+## 部署（Cloudflare Pages）
 
-![CloudFlare ImgBed project poster](readme/海报.png)
+本项目实际使用的部署方式：
 
-<details>
-    <summary>Other page screenshots</summary>
+1. Cloudflare Pages 连接本 GitHub 仓库。
+2. 构建设置：
+   - 框架预设：无
+   - 构建命令：`npm install`
+   - 构建输出目录：`frontend-dist`
+   - 根目录：留空
+   - 生产分支：`main`
+3. 合并 Pull Request 到 `main` 后，Pages 会自动部署到 Production，绑定域名随之更新。
+4. 其他分支只会生成 Preview 预览地址，不会影响绑定域名；绑定域名只跟 Production（`main`）走。
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <strong>Login Page</strong><br>
-      <img src="readme/login.png" alt="Login Page" width="100%">
-    </td>
-    <td align="center" width="50%">
-      <strong>Upload Progress</strong><br>
-      <img src="readme/uploading.png" alt="Upload Progress" width="100%">
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <strong>File Management</strong><br>
-      <img src="readme/dashboard.png" alt="File Management" width="100%">
-    </td>
-    <td align="center" width="50%">
-      <strong>User Management</strong><br>
-      <img src="readme/customer-config.png" alt="User Management" width="100%">
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <strong>Status Page</strong><br>
-      <img src="readme/status-page.png" alt="Status Page" width="100%">
-    </td>
-    <td align="center" width="50%">
-      <strong>Public Gallery</strong><br>
-      <img src="readme/public-gallery.png" alt="Public Gallery" width="100%">
-    </td>
-  </tr>
-</table>
+## 注意事项
 
-</details>
+- 后台如果配置了 `siteTitle`、`logoUrl`、`siteIcon`、`ownerName` 等旧值，会覆盖前端默认的标题和图标；换图标或改名时记得同步改后台配置，或清空后使用前端默认。
+- 上传的文件格式、单文件大小、单次个数等限制，以后台实际配置为准。
 
-# 3. 📚 Documentation & Updates
+## 协议
 
-## 📖 Documentation
-
-The documentation covers deployment, storage configuration, feature usage, RESTful API integration, WebDAV, version upgrades, and troubleshooting. Whether you are deploying the project for the first time or maintaining an existing instance, you can find the relevant instructions here.
-
-**[Read the full documentation →](https://cfbed.sanyue.de/en)**
-
-## 📝 Changelog
-
-Follow the latest features, bug fixes, compatibility changes, and upgrade notes.
-
-[![Recent Updates](https://recent-update.cfbed.sanyue.de/en)](https://cfbed.sanyue.de/en/guide/update-log.html)
-
-# 4. 🌱 Ecosystem
-
-An open-source ecosystem grows through community support. Visit the [CloudFlare ImgBed Ecosystem](https://cfbed.sanyue.de/en/about/ecosystem.html) page to explore the following resources and more:
-
-- **Plugin Extensions**: Browser extensions, integrations for Typecho, WordPress, and Obsidian, OpenList drivers, and more.
-- **Companion Applications**: Desktop clients, bot tools, and more.
-- **AI Agent Applications**: Official project skills and related tools.
-- **Tutorials and Guides**: High-quality videos and articles from content creators.
-
-Discover useful plugins, applications, and tutorials, or share your own work with the community. See the [Ecosystem Call for Contributions](https://github.com/MarSeventh/CloudFlare-ImgBed/discussions/606) for submission guidelines. We look forward to your participation!
-
-# 5. 💝 Support & Sponsors
-
-## ☕ Support the Project
-
-Maintaining an open source project takes time and effort. If CloudFlare ImgBed has helped you, consider supporting its continued development.
-
-<p align="center">
-  <a href="https://afdian.com/a/marseventh"><img src="https://img.shields.io/badge/AFDIAN-946CE6?style=for-the-badge&logo=afdian&logoColor=white" height="36" alt="Support via Afdian"></a>
-  &nbsp;&nbsp;
-  <a href="readme/weixin-reward.png"><img src="https://img.shields.io/badge/WeChat_Pay-07C160?style=for-the-badge&logo=wechat&logoColor=white" height="36" alt="Support via WeChat Pay"></a>
-</p>
-
-## 💖 Sponsors
-
-Thank you to every sponsor who supports this project! Your support helps sustain ongoing maintenance and drives the continued improvement of CloudFlare ImgBed.
-
-[![Sponsors](https://afdian-sponsors.sanyue.de/image?columns=12)](https://afdian.com/a/marseventh)
-
-# 6. 👥 Community
-
-## 🧑‍💻 Contributors
-
-Thank you to everyone who has contributed code, documentation, ideas, and feedback!
-
-Read the [contribution guide](CONTRIBUTING.md) for repository selection, PR targets, coding conventions and validation requirements.
-
-[![Contributors](https://contrib.rocks/image?repo=Marseventh/Cloudflare-ImgBed)](https://github.com/MarSeventh/CloudFlare-ImgBed/graphs/contributors)
-
-## ⭐ Star History
-
-**If you find the project useful, please consider giving it a Star ⭐. Thank you for your support!**
-
-<a href="https://github.com/MarSeventh/CloudFlare-ImgBed">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=marseventh%2Fcloudflare-imgbed%2Cmarseventh/sanyue-imghub&amp;type=Date&amp;theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=marseventh%2Fcloudflare-imgbed%2Cmarseventh/sanyue-imghub&amp;type=Date" />
-   <img alt="Star-History" src="https://api.star-history.com/svg?repos=marseventh%2Fcloudflare-imgbed%2Cmarseventh/sanyue-imghub&amp;type=Date" />
- </picture>
-</a>
-
-# 7. ⚖️ License & Related Projects
-
-## 📄 License
-
-> [!IMPORTANT]
-> This project is licensed under the [MIT License](LICENSE). You may use, modify, and distribute it, provided that the original copyright and license notices are retained in all copies or substantial portions of the software.
-
-## 🔗 Related Open Source Projects
-
-- **Web frontend**: [MarSeventh/Sanyue-ImgHub](https://github.com/MarSeventh/Sanyue-ImgHub)
-- **Desktop client**: [MarSeventh/satellite](https://github.com/MarSeventh/satellite)
-- **Upstream project**: [cf-pages/Telegraph-Image](https://github.com/cf-pages/Telegraph-Image)
-
-CloudFlare ImgBed evolved from Telegraph-Image. Thanks to its original authors and contributors.
+本项目基于开源项目二次开发，遵循仓库 [LICENSE](LICENSE)。
